@@ -16,7 +16,13 @@ dependencies = [
 deep-hedging = "deep_hedging.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=9.1", "ruff>=0.17", "httpx2>=2.13"]
+dev = [
+    "pytest>=9.1",
+    "ruff>=0.17",
+    "httpx2>=2.13",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -32,3 +38,6 @@ explicit = true
 
 [tool.ruff]
 line-length = 120
+
+[tool.ruff.format]
+exclude = ["docs/superpowers/**"]  # historical plans: keep their code blocks as written
